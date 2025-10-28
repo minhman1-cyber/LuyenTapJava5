@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <form action="/phieu-nhap-chi-tiet/add" method="post">
+        Ten san pham: <input type="text" name="tenSanPham" th:value="${pnct.tenSanPham}"> <br>
+        So luong: <input type="text" name="soLuong" th:value="${pnct.soLuong}"> <br>
+        Gia nhap: <input type="text" name="giaNhap" th:value="${pnct.giaNhap}"> <br>
+        Ngay san xuat: <input type="Date" name="ngaySanXuat" th:value="${pnct.ngaySanXuat}"> <br>
+        Phieu nhap:
+        <select name="phieuNhap">
+            <th:block th:each="phieuNhap : ${listPhieuNhap}">
+                <option th:value="${phieuNhap.id}" th:text="${phieuNhap.maPhieuNhap}" th:selected="${phieuNhap.id == pnct.phieuNhap.id}"></option>
+            </th:block>
+        </select>
+
+    </form>
+</body>
+</html>

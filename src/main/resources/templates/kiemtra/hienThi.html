@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    Tim kiem:
+    <form action="/phieu-nhap-chi-tiet/tim-kiemkg" method="get">
+        Tu <input type="text" name="minA"> Den <input type="text" name="maxA">
+        <button type="submit">Search</button>
+    </form>
+
+    <form action="/phieu-nhap-chi-tiet/tim-kiemcbb" method="get">
+        CBB:
+        <select name="phieuNhap">
+            <th:block th:each="phieuNhap : ${listPhieuNhap}">
+                <option th:value="${phieuNhap.id}" th:text="${phieuNhap.maPhieuNhap}"></option>
+            </th:block>
+        </select>
+        <button type="submit">Search</button>
+    </form>
+    Them phieu nhap chi tiet
+    <form action="/phieu-nhap-chi-tiet/add" method="post" th:object="${pnctt}">
+        Id phieu nhap: <input type="text" name="idPhieuNhap"> <br>
+        Ten san pham: <input type="text" name="tenSanPham"> <br>
+        So luong: <input type="text" name="soLuong"> <br>
+        Gia nhap: <input type="number" th:field="*{giaNhap}"> <i th:errors="*{giaNhap}"></i> <br>
+        Ngay san xuat: <input type="Date" name="ngaySanXuat"> <br>
+        Phieu nhap:
+        <select name="phieuNhap">
+            <th:block th:each="phieuNhap : ${listPhieuNhap}">
+                <option th:value="${phieuNhap.id}" th:text="${phieuNhap.maPhieuNhap}"></option>
+            </th:block>
+        </select>
+        <button type="submit">Submit</button>
+    </form>
+    Bang phieu nhap chi tiet
+    <table>
+        <thead>
+            <tr>
+                <th>STT</th>
+                <th>Ten san pham</th>
+                <th>So luong</th>
+                <th>Gia nhap</th>
+                <th>Ngay san xuat</th>
+                <th>Ma phieu nhap</th>
+                <th>Nha cung cap</th>
+                <th>action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <th:block th:each="chiTiet, st : ${listChiTiet}">
+                <tr th:object="${chiTiet}">
+                    <td th:text="${st.index + 1}"></td>
+                    <td th:text="*{tenSanPham}"></td>
+                    <td th:text="*{soLuong}"></td>
+                    <td th:text="*{giaNhap}"></td>
+                    <td th:text="*{ngaySanXuat}"></td>
+                    <td th:text="*{phieuNhap.maPhieuNhap}"></td>
+                    <td th:text="*{phieuNhap.nhaCungCap}"></td>
+                    <td>
+                        <a th:href="@{|/phieu-nhap-chi-tiet/detail/*{id}|}">Detail</a>
+                    </td>
+                </tr>
+            </th:block>
+        </tbody>
+    </table>
+</body>
+</html>
