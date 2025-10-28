@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    Tim kiem theo ten:
+    <form action="/donhang/timKiem" method="get">
+        Noi dung tim kiem: <input type="text" name="searchContent">
+        <button type="submit">Submit</button>
+    </form>
+    Them don hang:
+    <form action="/donhang/them" method="post" th:object="${dh}">
+        Ten khach hang: <input type="text" th:field="*{tenKhachHang}"> <i th:errors="*{tenKhachHang}"></i> <br>
+        So luong dat: <input type="text" th:field="*{soLuongDat}"> <i th:errors="*{soLuongDat}"></i> <br>
+        Trang thai: Da thanh toan <input type="radio" th:field="*{trangThai}" value="true"> <br>
+        Chua thanh toan <input type="radio" th:field="*{trangThai}" value="false"> <br>
+        <i th:errors="*{trangThai}"></i>
+        <br>
+        San pham:
+        <select th:field="*{sanPham}">
+            <option value="">-- chon san pham --</option>
+            <th:block th:each="sanPham : ${listSanPham}">
+                <option th:value="${sanPham.id}" th:text="${sanPham.tenSanPham}"></option>
+            </th:block>
+        </select>
+        <i th:errors="*{sanPham}"></i>
+        <button type="submit">Submit</button>
+    </form>
+    Bang don hang:
+    <table>
+        <thead>
+            <tr>
+                <th>STT</th>
+                <th>Id</th>
+                <th>ten_khach_hang</th>
+                <th>so_luong_dat</th>
+                <th>trang_thai</th>
+                <th>san_pham</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <th:block th:each="donHang, st : ${listDonHang}">
+                <tr th:object="${donHang}">
+                    <td th:text="${st.index + 1}"></td>
+                    <td th:text="*{id}"></td>
+                    <td th:text="*{tenKhachHang}"></td>
+                    <td th:text="*{soLuongDat}"></td>
+                    <td th:text="*{trangThai ? 'da thanh toan' : 'chua thanh toan'}"></td>
+                    <td th:text="*{sanPham.tenSanPham}"></td>
+                    <td>
+                        <a th:href="@{|/donhang/viewUpdate/*{id}|}">Sua</a>
+                        <a th:href="@{|/donhang/xoa?id=*{id}|}">Xoa</a>
+                    </td>
+                </tr>
+            </th:block>
+        </tbody>
+    </table>
+</body>
+</html>

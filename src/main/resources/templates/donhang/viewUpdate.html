@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    Sua don hang:
+    <form action="/donhang/sua" method="post">
+        Id <input type="text" name="id" th:value="${donHang.id}"> <br>
+        Ten khach hang: <input type="text" name="tenKhachHang" th:value="${donHang.tenKhachHang}"> <br>
+        So luong dat: <input type="text" name="soLuongDat" th:value="${donHang.soLuongDat}"> <br>
+        Trang thai: Da thanh toan <input type="radio" name="trangThai" value="true" th:field="${donHang.trangThai}"> <br>
+        Chua thanh toan <input type="radio" name="trangThai" value="false" th:field="${donHang.trangThai}"> <br>
+
+        San pham:
+        <select name="sanPham">
+            <option value="">-- chon san pham --</option>
+            <th:block th:each="sanPham : ${listSanPham}">
+                <option th:value="${sanPham.id}" th:text="${sanPham.tenSanPham}" th:selected="${sanPham.id == donHang.sanPham.id}"></option>
+            </th:block>
+        </select>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
